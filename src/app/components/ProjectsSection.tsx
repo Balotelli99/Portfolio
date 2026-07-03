@@ -88,6 +88,7 @@ const projects: Project[] = [
 export function ProjectsSection() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
     <section
@@ -137,12 +138,10 @@ export function ProjectsSection() {
                 alignItems: "center"
               }}
             >
-              {/* Media Part */}
+              {/* Media Part: open detail overlay on click */}
               <div style={{ order: i % 2 === 0 ? 1 : 2 }}>
-                <a
-                  href={project.live || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={() => setSelectedProject(project)}
                   className="group"
                   style={{
                     display: "block",
@@ -152,7 +151,11 @@ export function ProjectsSection() {
                     border: "1px solid rgba(16, 185, 129, 0.1)",
                     aspectRatio: "16/10",
                     position: "relative",
-                    textDecoration: "none"
+                    textDecoration: "none",
+                    width: "100%",
+                    padding: 0,
+                    border: "none",
+                    cursor: "pointer"
                   }}
                 >
                    {project.image ? (
@@ -184,10 +187,10 @@ export function ProjectsSection() {
                         padding: "12px 24px", background: "#f8fafc", color: "#020617",
                         borderRadius: "100px", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", fontWeight: 600
                       }}>
-                         Go to Project ↗
+                         View details
                       </div>
                    </div>
-                </a>
+                </button>
               </div>
 
               {/* Text Part */}
@@ -206,12 +209,8 @@ export function ProjectsSection() {
                   {project.title}
                 </h3>
                 
-                <p style={{
-                  fontFamily: "'Inter', sans-serif", fontSize: "1.1rem",
-                  color: "#94a3b8", lineHeight: 1.7, margin: "0 0 32px 0"
-                }}>
-                  {project.description}
-                </p>
+                {/* Inline description removed; details available in overlay */}
+
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "40px" }}>
                    {project.tags.map(tag => (
@@ -247,6 +246,79 @@ export function ProjectsSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Detail overlay/modal */}
+        <AnimatePresence>
+          {selectedProject && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              style={{
+                position: "fixed",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "rgba(0,0,0,0.6)",
+                zIndex: 60,
+                padding: "24px"
+              }}
+              onClick={() => setSelectedProject(null)}
+            >
+              <motion.div
+                initial={{ y: 20 }}
+                animate={{ y: 0 }}
+                exit={{ y: 20 }}
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  width: "100%",
+                  maxWidth: "920px",
+                  borderRadius: "18px",
+                  background: "#071024",
+                  padding: "28px",
+                  boxShadow: "0 10px 40px rgba(2,6,23,0.6)",
+                }}
+              >
+                <div style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
+                  <div style={{ flex: "1 1 40%", borderRadius: "12px", overflow: "hidden" }}>
+                    {selectedProject.image ? (
+                      <ImageWithFallback src={selectedProject.image} alt={selectedProject.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    ) : null}
+                  </div>
+                  <div style={{ flex: "1 1 60%" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                      <div>
+                        <h3 style={{ margin: 0, fontSize: "1.6rem", fontFamily: "'Outfit', sans-serif", fontWeight: 700, color: "#f8fafc" }}>{selectedProject.title}</h3>
+                        <p style={{ margin: "8px 0 16px", color: "#94a3b8" }}>{selectedProject.type} • {selectedProject.year}</p>
+                      </div>
+                      <button onClick={() => setSelectedProject(null)} style={{ background: "transparent", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: "1.1rem" }}>✕</button>
+                    </div>
+
+                    <p style={{ color: "#cbd5e1", lineHeight: 1.6 }}>{selectedProject.description}</p>
+
+                    <ul style={{ marginTop: "12px", color: "#94a3b8" }}>
+                      {selectedProject.features.map(f => (
+                        <li key={f} style={{ marginBottom: "6px" }}>• {f}</li>
+                      ))}
+                    </ul>
+
+                    <div style={{ display: "flex", gap: "12px", marginTop: "18px" }}>
+                      <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#0b1220", color: "#f8fafc", borderRadius: "10px", textDecoration: "none" }}>
+                        <Github size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> GitHub
+                      </a>
+                      {selectedProject.live && (
+                        <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#09281a", color: "#10b981", borderRadius: "10px", textDecoration: "none" }}>
+                          <ExternalLink size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Live Preview
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

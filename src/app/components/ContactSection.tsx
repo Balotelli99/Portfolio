@@ -108,15 +108,18 @@ export function ContactSection() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
               {[
-                { icon: <Mail size={20} />, label: "jouw@email.nl", sub: "Schrijf me een mail" },
-                { icon: <Linkedin size={20} />, label: "Sultan Avdi", sub: "Check mijn LinkedIn" },
+                { icon: <Mail size={20} />, label: "jouw@email.nl", sub: "Schrijf me een mail", href: "mailto:jouw@email.nl" },
+                { icon: <Linkedin size={20} />, label: "Sultan Avdi", sub: "Check mijn LinkedIn", href: "https://www.linkedin.com/in/sultan-avdi-833680343/" },
               ].map((item, i) => (
-                <motion.div
+                <motion.a
                   key={i}
+                  href={item.href}
+                  target={item.href?.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href?.startsWith("http") ? "noopener noreferrer" : undefined}
                   initial={{ opacity: 0, x: -20 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ delay: 0.4 + i * 0.1 }}
-                  style={{ display: "flex", alignItems: "center", gap: "20px" }}
+                  style={{ display: "flex", alignItems: "center", gap: "20px", textDecoration: "none" }}
                 >
                   <div style={{
                     width: "48px", height: "48px", borderRadius: "12px",
@@ -129,7 +132,7 @@ export function ContactSection() {
                     <span style={{ display: "block", color: "#f8fafc", fontWeight: 600, fontSize: "1rem", fontFamily: "'Outfit', sans-serif" }}>{item.label}</span>
                     <span style={{ display: "block", color: "#94a3b8", fontSize: "0.8rem", fontFamily: "'Inter', sans-serif" }}>{item.sub}</span>
                   </div>
-                </motion.div>
+                </motion.a>
               ))}
             </div>
           </div>
@@ -251,6 +254,7 @@ export function ContactSection() {
         <div style={{ marginTop: "120px", paddingTop: "40px", borderTop: "1px solid rgba(248, 250, 252, 0.05)", display: "flex", justifyContent: "space-between", alignItems: "center", color: "#94a3b8", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem" }}>
            <span>© 2026 Sultan Avdi. All rights reserved.</span>
            <div style={{ display: "flex", gap: "24px" }}>
+              <a href="https://www.linkedin.com/in/sultan-avdi-833680343/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>LinkedIn</a>
               <a href="#" style={{ color: "inherit", textDecoration: "none" }}>Instagram</a>
               <a href="#" style={{ color: "inherit", textDecoration: "none" }}>Dribbble</a>
               <a href="#" style={{ color: "inherit", textDecoration: "none" }}>Twitter</a>
