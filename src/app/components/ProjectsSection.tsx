@@ -1,11 +1,14 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useInView } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Github, ExternalLink } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import uFestivalImg from "@/imports/Schermafbeelding_2026-06-17_105535.png";
 import saChatImg from "@/imports/Schermafbeelding_2026-06-17_113754.png";
 import kioskImg from "@/imports/kiosk.png";
+import kioskScreenshot1 from "@/imports/Schermafbeelding 2026-07-03 114750.png";
+import kioskScreenshot2 from "@/imports/Schermafbeelding 2026-07-03 115633.png";
+import kioskScreenshot3 from "@/imports/Schermafbeelding 2026-07-03 115655.png";
 
 type Project = {
   id: string;
@@ -20,6 +23,7 @@ type Project = {
   github: string;
   live: string | null;
   image?: string;
+  images?: string[];
 };
 
 const projects: Project[] = [
@@ -41,7 +45,8 @@ const projects: Project[] = [
     tags: ["PHP", "MySQL", "JavaScript", "PDO", "CSS"],
     github: "#",
     live: "https://kiosk-demo.example.com", // Placeholder URL so it's clickable
-    image: kioskImg,
+    image: kioskScreenshot1,
+    images: [kioskScreenshot1, kioskScreenshot2, kioskScreenshot3],
   },
   {
     id: "02",
@@ -89,6 +94,31 @@ export function ProjectsSection() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [slideshowActive, setSlideshowActive] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    if (!selectedProject) {
+      setSlideshowActive(false);
+      setSlideIndex(0);
+      return;
+    }
+
+    setSlideIndex(0);
+    setSlideshowActive(false);
+  }, [selectedProject]);
+
+  useEffect(() => {
+    if (!slideshowActive || !selectedProject?.images || selectedProject.images.length <= 1) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setSlideIndex((current) => (current + 1) % selectedProject.images!.length);
+    }, 3000);
+
+    return () => window.clearInterval(interval);
+  }, [slideshowActive, selectedProject]);
 
   return (
     <section
@@ -281,12 +311,90 @@ export function ProjectsSection() {
                 }}
               >
                 <div style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
-                  <div style={{ flex: "1 1 40%", borderRadius: "12px", overflow: "hidden" }}>
-                    {selectedProject.image ? (
-                      <ImageWithFallback src={selectedProject.image} alt={selectedProject.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  <div style={{ flex: "1 1 60%", borderRadius: "12px", overflow: "hidden", minHeight: "380px", position: "relative" }}>
+                    <ImageWithFallback
+                      src={
+                        selectedProject.images && selectedProject.images.length > 0
+                          ? selectedProject.images[slideIndex % selectedProject.images.length]
+                          : selectedProject.image || ""
+                      }
+                      alt={selectedProject.title}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+
+                    {selectedProject.images && selectedProject.images.length > 1 ? (
+                      <>
+                        <button
+                          onClick={() => {
+                            setSlideshowActive(false);
+                            setSlideIndex((current) => (current - 1 + selectedProject.images!.length) % selectedProject.images!.length);
+                          }}
+                          style={{
+                            position: "absolute",
+                            top: "50%",
+                            left: "16px",
+                            transform: "translateY(-50%)",
+                            width: "44px",
+                            height: "44px",
+                            borderRadius: "50%",
+                            background: "rgba(0, 0, 0, 0.75)",
+                            color: "#f8fafc",
+                            border: "1px solid rgba(255,255,255,0.18)",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            zIndex: 10,
+                          }}
+                        >
+                          ‹
+                        </button>
+                        <button
+                          onClick={() => {
+                            setSlideshowActive(false);
+                            setSlideIndex((current) => (current + 1) % selectedProject.images!.length);
+                          }}
+                          style={{
+                            position: "absolute",
+                            top: "50%",
+                            right: "16px",
+                            transform: "translateY(-50%)",
+                            width: "44px",
+                            height: "44px",
+                            borderRadius: "50%",
+                            background: "rgba(0, 0, 0, 0.75)",
+                            color: "#f8fafc",
+                            border: "1px solid rgba(255,255,255,0.18)",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            zIndex: 10,
+                          }}
+                        >
+                          ›
+                        </button>
+                        <div
+                          style={{
+                            position: "absolute",
+                            bottom: "16px",
+                            left: "50%",
+                            transform: "translateX(-50%)",
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            background: "rgba(0,0,0,0.55)",
+                            color: "#f8fafc",
+                            fontSize: "0.9rem",
+                            letterSpacing: "0.02em",
+                            zIndex: 10,
+                          }}
+                        >
+                          {slideIndex + 1} / {selectedProject.images.length}
+                        </div>
+                      </>
                     ) : null}
                   </div>
-                  <div style={{ flex: "1 1 60%" }}>
+                  <div style={{ flex: "1 1 40%" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <div>
                         <h3 style={{ margin: 0, fontSize: "1.6rem", fontFamily: "'Outfit', sans-serif", fontWeight: 700, color: "#f8fafc" }}>{selectedProject.title}</h3>
@@ -303,19 +411,77 @@ export function ProjectsSection() {
                       ))}
                     </ul>
 
-                    <div style={{ display: "flex", gap: "12px", marginTop: "18px" }}>
-                      <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#0b1220", color: "#f8fafc", borderRadius: "10px", textDecoration: "none" }}>
-                        <Github size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> GitHub
+                    <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+                  <div style={{ display: "flex", gap: "12px", marginTop: "18px" }}>
+                    <button
+                      onClick={() => {
+                        setSlideshowActive((value) => !value);
+                        setSlideIndex(0);
+                      }}
+                      style={{
+                        padding: "10px 18px",
+                        background: slideshowActive ? "#164e2e" : "#0b1220",
+                        color: "#f8fafc",
+                        border: "1px solid rgba(16,185,129,0.4)",
+                        borderRadius: "12px",
+                        cursor: "pointer",
+                        fontFamily: "'Inter', sans-serif",
+                        fontWeight: 600,
+                      }}
+                    >
+                      {slideshowActive ? "Stop slideshow" : "Start slideshow"}
+                    </button>
+                    {slideshowActive && selectedProject.images && selectedProject.images.length > 1 ? (
+                      <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                        <button
+                          onClick={() => setSlideIndex((current) => (current - 1 + selectedProject.images!.length) % selectedProject.images!.length)}
+                          style={{
+                            width: "40px",
+                            height: "40px",
+                            borderRadius: "12px",
+                            border: "1px solid rgba(16,185,129,0.4)",
+                            background: "transparent",
+                            color: "#f8fafc",
+                            cursor: "pointer",
+                          }}
+                        >
+                          ‹
+                        </button>
+                        <span style={{ color: "#94a3b8", fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>
+                          {slideIndex + 1} / {selectedProject.images.length}
+                        </span>
+                        <button
+                          onClick={() => setSlideIndex((current) => (current + 1) % selectedProject.images!.length)}
+                          style={{
+                            width: "40px",
+                            height: "40px",
+                            borderRadius: "12px",
+                            border: "1px solid rgba(16,185,129,0.4)",
+                            background: "transparent",
+                            color: "#f8fafc",
+                            cursor: "pointer",
+                          }}
+                        >
+                          ›
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  <div style={{ display: "flex", gap: "12px" }}>
+                    <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#0b1220", color: "#f8fafc", borderRadius: "10px", textDecoration: "none" }}>
+                      <Github size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> GitHub
+                    </a>
+                    {selectedProject.live && (
+                      <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#09281a", color: "#10b981", borderRadius: "10px", textDecoration: "none" }}>
+                        <ExternalLink size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Live Preview
                       </a>
-                      {selectedProject.live && (
-                        <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#09281a", color: "#10b981", borderRadius: "10px", textDecoration: "none" }}>
-                          <ExternalLink size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Live Preview
-                        </a>
-                      )}
-                    </div>
+                    )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
+            </div>
+          </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
