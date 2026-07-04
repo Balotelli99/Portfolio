@@ -42,7 +42,11 @@ export function AboutSection() {
           01 // OVER MIJ
         </motion.span>
 
-        <div className="about-grid" style={{ display: "grid", gridTemplateColumns: "1.2fr 0.9fr", gap: "80px", alignItems: "start" }}>
+        <div className="about-grid" style={{ 
+          display: "grid",
+          gap: "80px", 
+          alignItems: "start"
+        }}>
           {/* Left: tekst */}
           <div>
             <motion.h2
@@ -139,7 +143,7 @@ export function AboutSection() {
           </div>
 
           {/* Right: info cards */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px", paddingTop: "20px" }}>
+          <div className="about-photo-card" style={{ display: "flex", flexDirection: "column", gap: "16px", paddingTop: "20px" }}>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}

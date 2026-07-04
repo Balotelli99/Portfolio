@@ -312,6 +312,7 @@ export function ProjectsSection() {
                 animate={{ y: 0 }}
                 exit={{ y: 20 }}
                 onClick={(e) => e.stopPropagation()}
+                className="project-modal-card"
                 style={{
                   width: "100%",
                   maxWidth: "920px",
@@ -321,8 +322,8 @@ export function ProjectsSection() {
                   boxShadow: "0 10px 40px rgba(2,6,23,0.6)",
                 }}
               >
-                <div style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
-                  <div style={{ flex: "1 1 60%", borderRadius: "12px", overflow: "hidden", minHeight: "380px", position: "relative" }}>
+                <div className="project-modal-content" style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
+                  <div className="project-modal-image" style={{ flex: "1 1 60%", borderRadius: "12px", overflow: "hidden", minHeight: "380px", position: "relative" }}>
                     <ImageWithFallback
                       src={
                         selectedProject.images && selectedProject.images.length > 0
