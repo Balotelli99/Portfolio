@@ -9,6 +9,14 @@ import kioskImg from "@/imports/kiosk.png";
 import kioskScreenshot1 from "@/imports/Schermafbeelding 2026-07-03 114750.png";
 import kioskScreenshot2 from "@/imports/Schermafbeelding 2026-07-03 115633.png";
 import kioskScreenshot3 from "@/imports/Schermafbeelding 2026-07-03 115655.png";
+import uFestivalScreenshot1 from "@/imports/Schermafbeelding 2026-07-03 095750.png";
+import uFestivalScreenshot2 from "@/imports/Schermafbeelding 2026-07-03 095841.png";
+import uFestivalScreenshot3 from "@/imports/Schermafbeelding 2026-07-03 101328.png";
+import saChatScreenshot1 from "@/imports/Schermafbeelding 2026-07-04 193057.png";
+import saChatScreenshot2 from "@/imports/Schermafbeelding 2026-07-04 193107.png";
+import saChatScreenshot3 from "@/imports/Schermafbeelding 2026-07-04 193142.png";
+import saChatScreenshot4 from "@/imports/Schermafbeelding 2026-07-04 193154.png";
+import saChatScreenshot5 from "@/imports/Schermafbeelding 2026-07-04 193307.png";
 
 type Project = {
   id: string;
@@ -44,7 +52,7 @@ const projects: Project[] = [
     ],
     tags: ["PHP", "MySQL", "JavaScript", "PDO", "CSS"],
     github: "#",
-    live: "https://kiosk-demo.example.com", // Placeholder URL so it's clickable
+    live: "https://u240787.gluwebsite.nl/kiosk/",
     image: kioskScreenshot1,
     images: [kioskScreenshot1, kioskScreenshot2, kioskScreenshot3],
   },
@@ -65,8 +73,9 @@ const projects: Project[] = [
     ],
     tags: ["Node.js", "Socket.io", "Express", "JavaScript", "CSS"],
     github: "#",
-    live: "https://sa-chat-demo.example.com", // Placeholder URL so it's clickable
-    image: saChatImg,
+    live: "https://sa-chat-pi7y.onrender.com/",
+    image: saChatScreenshot1,
+    images: [saChatScreenshot1, saChatScreenshot2, saChatScreenshot3, saChatScreenshot4, saChatScreenshot5],
   },
   {
     id: "03",
@@ -85,8 +94,9 @@ const projects: Project[] = [
     ],
     tags: ["React", "Motion", "TailwindCSS", "JavaScript", "i18next"],
     github: "#",
-    live: "https://ufestival-rpa4.onrender.com",
+    live: "https://ufestival-rpa4.onrender.com/",
     image: uFestivalImg,
+    images: [uFestivalImg, uFestivalScreenshot1, uFestivalScreenshot2, uFestivalScreenshot3],
   },
 ];
 
@@ -142,14 +152,14 @@ export function ProjectsSection() {
             color: "#10b981", letterSpacing: "0.4em", textTransform: "uppercase",
             display: "block", marginBottom: "16px",
           }}>
-            03 // CASE STUDIES
+            03 // PROJECTEN
           </span>
           <h2 style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 700,
             fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1.1,
             letterSpacing: "-0.02em", color: "#f8fafc", margin: 0,
           }}>
-            Selected <span style={{ color: "#10b981" }}>Works</span>
+            Projecten
           </h2>
         </motion.div>
 
@@ -217,7 +227,7 @@ export function ProjectsSection() {
                         padding: "12px 24px", background: "#f8fafc", color: "#020617",
                         borderRadius: "100px", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", fontWeight: 600
                       }}>
-                         View details
+                         Bekijk details
                       </div>
                    </div>
                 </button>
@@ -260,7 +270,7 @@ export function ProjectsSection() {
                      color: "#f8fafc", textDecoration: "none", fontSize: "0.85rem", fontWeight: 600,
                      fontFamily: "'Inter', sans-serif", opacity: 0.6, transition: "opacity 0.2s"
                    }} onMouseEnter={e => e.currentTarget.style.opacity = "1"} onMouseLeave={e => e.currentTarget.style.opacity = "0.6"}>
-                      <Github size={18} /> GITHUB REPO
+                      <Github size={18} /> GitHub repo
                    </a>
                    {project.live && (
                      <a href={project.live} style={{ 
@@ -268,7 +278,7 @@ export function ProjectsSection() {
                        color: "#10b981", textDecoration: "none", fontSize: "0.85rem", fontWeight: 600,
                        fontFamily: "'Inter', sans-serif", transition: "gap 0.2s"
                      }} onMouseEnter={e => e.currentTarget.style.gap = "12px"} onMouseLeave={e => e.currentTarget.style.gap = "8px"}>
-                        LIVE PREVIEW <ExternalLink size={18} />
+                        LIVE VOORBEELD <ExternalLink size={18} />
                      </a>
                    )}
                 </div>
@@ -429,7 +439,7 @@ export function ProjectsSection() {
                         fontWeight: 600,
                       }}
                     >
-                      {slideshowActive ? "Stop slideshow" : "Start slideshow"}
+                      {slideshowActive ? "Stop diavoorstelling" : "Start diavoorstelling"}
                     </button>
                     {slideshowActive && selectedProject.images && selectedProject.images.length > 1 ? (
                       <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
@@ -474,7 +484,7 @@ export function ProjectsSection() {
                     </a>
                     {selectedProject.live && (
                       <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#09281a", color: "#10b981", borderRadius: "10px", textDecoration: "none" }}>
-                        <ExternalLink size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Live Preview
+                        <ExternalLink size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Live voorbeeld
                       </a>
                     )}
                   </div>

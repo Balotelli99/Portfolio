@@ -1,39 +1,31 @@
 import { motion } from "motion/react";
 import { useInView } from "motion/react";
-import { useRef, useState } from "react";
-import { Send, Mail, Github, Linkedin } from "lucide-react";
+import { useRef } from "react";
+import { Mail, Github, Linkedin } from "lucide-react";
 
 export function ContactSection() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
-  const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setSent(true);
-    setTimeout(() => { setSent(false); setForm({ name: "", email: "", message: "" }); }, 4000);
-  }
-
-  const inputContainerStyle: React.CSSProperties = {
+  const cardStyle: React.CSSProperties = {
+    background: "rgba(15, 23, 42, 0.55)",
+    border: "1px solid rgba(16, 185, 129, 0.12)",
+    borderRadius: "24px",
+    padding: "28px",
     display: "flex",
     flexDirection: "column",
-    gap: "12px",
-    width: "100%",
+    gap: "22px",
   };
 
-  const inputStyle: React.CSSProperties = {
-    background: "rgba(15, 23, 42, 0.5)",
-    border: "1px solid rgba(16, 185, 129, 0.1)",
-    borderRadius: "12px",
+  const linkStyle: React.CSSProperties = {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "14px",
     color: "#f8fafc",
-    padding: "16px 20px",
-    width: "100%",
-    outline: "none",
+    textDecoration: "none",
     fontFamily: "'Inter', sans-serif",
-    fontSize: "1rem",
-    transition: "all 0.3s ease",
-    boxSizing: "border-box",
+    fontWeight: 600,
+    fontSize: "0.98rem",
   };
 
   return (
@@ -57,9 +49,7 @@ export function ContactSection() {
       }} />
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: "100px", alignItems: "start" }}>
-          
-          {/* Left Side */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center" }}>
           <div>
             <motion.span
               initial={{ opacity: 0 }}
@@ -71,9 +61,9 @@ export function ContactSection() {
                 marginBottom: "24px", display: "block",
               }}
             >
-              04 // CONNECT
+              04 // CONTACT
             </motion.span>
-            
+
             <motion.h2
               initial={{ y: 40, opacity: 0 }}
               animate={inView ? { y: 0, opacity: 1 } : {}}
@@ -85,11 +75,11 @@ export function ContactSection() {
                 lineHeight: 1,
                 color: "#f8fafc",
                 letterSpacing: "-0.03em",
-                margin: "0 0 40px 0"
+                margin: "0 0 28px 0"
               }}
             >
-              Ready to <br />
-              <span style={{ color: "#10b981" }}>innovate?</span>
+              Stuur een bericht <br />
+              of connect via.
             </motion.h2>
 
             <motion.p
@@ -98,166 +88,152 @@ export function ContactSection() {
               transition={{ delay: 0.3 }}
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: "1.1rem", color: "#94a3b8",
-                lineHeight: 1.8, marginBottom: "56px",
-                maxWidth: "400px"
+                fontSize: "1.05rem", color: "#94a3b8",
+                lineHeight: 1.8, marginBottom: "40px",
+                maxWidth: "500px"
               }}
             >
-              Heb je een idee, een project of gewoon een vraag? Stuur me een bericht en laten we samen iets moois bouwen.
+              Je kunt me direct mailen, mijn GitHub bekijken of een connectieverzoek sturen op LinkedIn. Ik reageer snel.
             </motion.p>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+            <div style={cardStyle}>
               {[
-                { icon: <Mail size={20} />, label: "jouw@email.nl", sub: "Schrijf me een mail", href: "mailto:jouw@email.nl" },
-                { icon: <Linkedin size={20} />, label: "Sultan Avdi", sub: "Check mijn LinkedIn", href: "https://www.linkedin.com/in/sultan-avdi-833680343/" },
-              ].map((item, i) => (
+                {
+                  icon: <Mail size={20} />,
+                  label: "Schoolmail",
+                  value: "240504@student.glu.nl",
+                  href: "mailto:240504@student.glu.nl",
+                },
+                {
+                  icon: <Mail size={20} />,
+                  label: "Persoonlijke mail",
+                  value: "sultanavdi06@gmail.com",
+                  href: "mailto:sultanavdi06@gmail.com",
+                },
+                {
+                  icon: <Github size={20} />,
+                  label: "GitHub",
+                  value: "github.com/balotelli99",
+                  href: "https://github.com/balotelli99",
+                },
+                {
+                  icon: <Linkedin size={20} />,
+                  label: "LinkedIn",
+                  value: "linkedin.com/in/sultan-avdi-833680343",
+                  href: "https://www.linkedin.com/in/sultan-avdi-833680343/",
+                },
+              ].map((item) => (
                 <motion.a
-                  key={i}
+                  key={item.label}
                   href={item.href}
-                  target={item.href?.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   initial={{ opacity: 0, x: -20 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.4 + i * 0.1 }}
-                  style={{ display: "flex", alignItems: "center", gap: "20px", textDecoration: "none" }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  style={linkStyle}
                 >
-                  <div style={{
-                    width: "48px", height: "48px", borderRadius: "12px",
-                    background: "rgba(16,185,129,0.1)", display: "flex",
-                    alignItems: "center", justifyContent: "center", color: "#10b981"
+                  <span style={{
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "16px",
+                    display: "grid",
+                    placeItems: "center",
+                    background: "rgba(16,185,129,0.12)",
+                    color: "#10b981",
                   }}>
                     {item.icon}
-                  </div>
-                  <div>
-                    <span style={{ display: "block", color: "#f8fafc", fontWeight: 600, fontSize: "1rem", fontFamily: "'Outfit', sans-serif" }}>{item.label}</span>
-                    <span style={{ display: "block", color: "#94a3b8", fontSize: "0.8rem", fontFamily: "'Inter', sans-serif" }}>{item.sub}</span>
+                  </span>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                    <span style={{ color: "#f8fafc", fontWeight: 700 }}>{item.label}</span>
+                    <span style={{ color: "#94a3b8", fontSize: "0.95rem" }}>{item.value}</span>
                   </div>
                 </motion.a>
               ))}
             </div>
           </div>
 
-          {/* Right Side - Form */}
-          <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={inView ? { scale: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            style={{
-              background: "rgba(15, 23, 42, 0.4)",
-              backdropFilter: "blur(20px)",
-              border: "1px solid rgba(16, 185, 129, 0.1)",
-              borderRadius: "32px",
-              padding: "48px",
-              boxShadow: "0 40px 100px rgba(0,0,0,0.4)"
-            }}
-          >
-            {sent ? (
-               <div style={{ textAlign: "center", padding: "40px 0" }}>
-                  <div style={{ 
-                    width: "80px", height: "80px", borderRadius: "50%", background: "rgba(16,185,129,0.1)",
-                    display: "flex", alignItems: "center", justifyContent: "center", color: "#10b981",
-                    margin: "0 auto 24px"
-                  }}>
-                    <Send size={32} />
-                  </div>
-                  <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: "2rem", color: "#f8fafc", marginBottom: "12px" }}>Message Received!</h3>
-                  <p style={{ fontFamily: "'Inter', sans-serif", color: "#94a3b8" }}>Bedankt voor je bericht. Ik neem zo snel mogelijk contact met je op.</p>
-               </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-                <div style={inputContainerStyle}>
-                  <label style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.9rem", color: "#f8fafc", fontWeight: 500 }}>Volledige Naam</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Sultan Avdi"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    style={inputStyle}
-                    onFocus={(e) => {
-                      e.target.style.borderColor = "#10b981";
-                      e.target.style.background = "rgba(15, 23, 42, 0.8)";
-                    }}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = "rgba(16, 185, 129, 0.1)";
-                      e.target.style.background = "rgba(15, 23, 42, 0.5)";
-                    }}
-                  />
-                </div>
-
-                <div style={inputContainerStyle}>
-                  <label style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.9rem", color: "#f8fafc", fontWeight: 500 }}>Email Adres</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="hello@example.com"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    style={inputStyle}
-                    onFocus={(e) => {
-                      e.target.style.borderColor = "#10b981";
-                    }}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = "rgba(16, 185, 129, 0.1)";
-                    }}
-                  />
-                </div>
-
-                <div style={inputContainerStyle}>
-                  <label style={{ fontFamily: "'Outfit', sans-serif", fontSize: "0.9rem", color: "#f8fafc", fontWeight: 500 }}>Jouw Bericht</label>
-                  <textarea
-                    required
-                    rows={5}
-                    placeholder="Vertel me over je ideeën..."
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    style={{ ...inputStyle, resize: "none" }}
-                    onFocus={(e) => {
-                      e.target.style.borderColor = "#10b981";
-                    }}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = "rgba(16, 185, 129, 0.1)";
-                    }}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  style={{
-                    padding: "18px", borderRadius: "16px",
-                    background: "#10b981", color: "#020617",
-                    fontFamily: "'Outfit', sans-serif",
-                    fontWeight: 700, fontSize: "1.1rem",
-                    border: "none", cursor: "pointer",
-                    marginTop: "12px",
-                    transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                    boxShadow: "0 20px 40px rgba(16, 185, 129, 0.2)",
-                    display: "flex", alignItems: "center", justifyContent: "center", gap: "10px"
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = "translateY(-4px)";
-                    e.currentTarget.style.boxShadow = "0 30px 60px rgba(16, 185, 129, 0.3)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = "translateY(0)";
-                    e.currentTarget.style.boxShadow = "0 20px 40px rgba(16, 185, 129, 0.2)";
-                  }}
-                >
-                  Send Message <Send size={20} />
-                </button>
-              </form>
-            )}
-          </motion.div>
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              style={{
+                padding: "40px",
+                borderRadius: "32px",
+                border: "1px solid rgba(16, 185, 129, 0.1)",
+                background: "rgba(15, 23, 42, 0.55)",
+                boxShadow: "0 40px 120px rgba(0, 0, 0, 0.35)",
+                minHeight: "360px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+              }}
+            >
+              <span style={{
+                fontFamily: "'Outfit', sans-serif",
+                fontSize: "2.5rem",
+                fontWeight: 700,
+                color: "#f8fafc",
+                marginBottom: "18px",
+              }}>
+                Direct contact
+              </span>
+              <p style={{
+                fontFamily: "'Inter', sans-serif",
+                color: "#94a3b8",
+                fontSize: "1rem",
+                lineHeight: 1.8,
+                marginBottom: "28px",
+              }}>
+                Gebruik de links om direct een e-mail te sturen of mijn professionele profielen te bekijken. Geen formulier, geen gedoe.
+              </p>
+              <div style={{ display: "grid", gap: "16px" }}>
+                <a href="mailto:sultanavdi06@gmail.com" style={{
+                  padding: "16px 20px",
+                  borderRadius: "20px",
+                  background: "rgba(16, 185, 129, 0.12)",
+                  color: "#f8fafc",
+                  textDecoration: "none",
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 600,
+                }}>
+                  Mail me
+                </a>
+                <a href="https://github.com/balotelli99" target="_blank" rel="noopener noreferrer" style={{
+                  padding: "16px 20px",
+                  borderRadius: "20px",
+                  border: "1px solid rgba(16, 185, 129, 0.18)",
+                  color: "#f8fafc",
+                  textDecoration: "none",
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 600,
+                }}>
+                  Ga naar GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/sultan-avdi-833680343/" target="_blank" rel="noopener noreferrer" style={{
+                  padding: "16px 20px",
+                  borderRadius: "20px",
+                  border: "1px solid rgba(16, 185, 129, 0.18)",
+                  color: "#f8fafc",
+                  textDecoration: "none",
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 600,
+                }}>
+                  Ga naar LinkedIn
+                </a>
+              </div>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Footer info */}
         <div style={{ marginTop: "120px", paddingTop: "40px", borderTop: "1px solid rgba(248, 250, 252, 0.05)", display: "flex", justifyContent: "space-between", alignItems: "center", color: "#94a3b8", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem" }}>
-           <span>© 2026 Sultan Avdi. All rights reserved.</span>
+           <span>© 2026 Sultan Avdi. Alle rechten voorbehouden.</span>
            <div style={{ display: "flex", gap: "24px" }}>
+              <a href="mailto:sultanavdi06@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>Persoonlijke mail</a>
+              <a href="mailto:240504@student.glu.nl" style={{ color: "inherit", textDecoration: "none" }}>Schoolmail</a>
+              <a href="https://github.com/balotelli99" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>GitHub</a>
               <a href="https://www.linkedin.com/in/sultan-avdi-833680343/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>LinkedIn</a>
-              <a href="#" style={{ color: "inherit", textDecoration: "none" }}>Instagram</a>
-              <a href="#" style={{ color: "inherit", textDecoration: "none" }}>Dribbble</a>
-              <a href="#" style={{ color: "inherit", textDecoration: "none" }}>Twitter</a>
            </div>
         </div>
       </div>

@@ -89,9 +89,7 @@ export function HeroSection() {
             fontWeight: 400,
           }}
         >
-          Fullstack Developer in opleiding — gepassioneerd door{" "}
-          <span style={{ color: "#e2e8f0", fontWeight: 500 }}>moderne web experiences</span>{" "}
-          en strakke interface designs.
+          Fullstack Developer in opleiding — gepassioneerd door moderne <span style={{ color: "#e2e8f0", fontWeight: 500 }}>webervaringen</span> en strakke interfaceontwerpen.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -164,7 +162,7 @@ export function HeroSection() {
         }}
       >
         <div style={{ width: "1px", height: "60px", background: "linear-gradient(to bottom, #10b981, transparent)" }} />
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.6rem", color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.2em" }}>SCROLL</span>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.6rem", color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.2em" }}>SCROLLEN</span>
       </motion.div>
     </section>
   );

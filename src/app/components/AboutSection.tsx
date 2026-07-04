@@ -3,6 +3,8 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 import { Github, GraduationCap, Code2, MapPin } from "lucide-react";
 
+const profilePhoto = new URL("../../../cv foto.jpg", import.meta.url);
+
 export function AboutSection() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -39,7 +41,7 @@ export function AboutSection() {
           01 // OVER MIJ
         </motion.span>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: "80px", alignItems: "start" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.9fr", gap: "80px", alignItems: "start" }}>
           {/* Left: tekst */}
           <div>
             <motion.h2
@@ -137,6 +139,30 @@ export function AboutSection() {
 
           {/* Right: info cards */}
           <div style={{ display: "flex", flexDirection: "column", gap: "16px", paddingTop: "20px" }}>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.35 }}
+              style={{
+                borderRadius: "32px",
+                overflow: "hidden",
+                border: "1px solid rgba(16,185,129,0.12)",
+                boxShadow: "0 30px 80px rgba(0,0,0,0.25)",
+              }}
+            >
+              <img
+                src={profilePhoto}
+                alt="Sultan Avdi"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  aspectRatio: "4 / 5",
+                  display: "block",
+                }}
+              />
+            </motion.div>
+
             {info.map((item, i) => (
               <motion.div
                 key={i}

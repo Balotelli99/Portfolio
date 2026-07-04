@@ -45,14 +45,14 @@ export function SkillsSection() {
             color: "#10b981", letterSpacing: "0.3em", textTransform: "uppercase",
             display: "block", marginBottom: "16px",
           }}>
-            02 // EXPERTISE
+            02 // VAARDIGHEDEN
           </span>
           <h2 style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 700,
             fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1.1,
             letterSpacing: "-0.02em", color: "#f8fafc", margin: 0,
           }}>
-            Technical <span style={{ color: "#10b981" }}>Arsenal</span>
+            Skills
           </h2>
         </motion.div>
 
