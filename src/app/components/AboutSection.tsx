@@ -19,6 +19,7 @@ export function AboutSection() {
     <section
       id="about"
       ref={ref}
+      className="about-section"
       style={{
         minHeight: "100vh",
         padding: "160px 40px",
@@ -41,7 +42,7 @@ export function AboutSection() {
           01 // OVER MIJ
         </motion.span>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.9fr", gap: "80px", alignItems: "start" }}>
+        <div className="about-grid" style={{ display: "grid", gridTemplateColumns: "1.2fr 0.9fr", gap: "80px", alignItems: "start" }}>
           {/* Left: tekst */}
           <div>
             <motion.h2

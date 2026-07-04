@@ -32,6 +32,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={ref}
+      className="contact-section"
       style={{
         minHeight: "100vh",
         padding: "160px 40px",
@@ -49,7 +50,7 @@ export function ContactSection() {
       }} />
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center" }}>
+        <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center" }}>
           <div>
             <motion.span
               initial={{ opacity: 0 }}
@@ -227,9 +228,9 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div style={{ marginTop: "120px", paddingTop: "40px", borderTop: "1px solid rgba(248, 250, 252, 0.05)", display: "flex", justifyContent: "space-between", alignItems: "center", color: "#94a3b8", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem" }}>
+        <div className="footer-bar" style={{ marginTop: "120px", paddingTop: "40px", borderTop: "1px solid rgba(248, 250, 252, 0.05)", display: "flex", justifyContent: "space-between", alignItems: "center", color: "#94a3b8", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem" }}>
            <span>© 2026 Sultan Avdi. Alle rechten voorbehouden.</span>
-           <div style={{ display: "flex", gap: "24px" }}>
+           <div className="footer-links" style={{ display: "flex", gap: "24px" }}>
               <a href="mailto:sultanavdi06@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>Persoonlijke mail</a>
               <a href="mailto:240504@student.glu.nl" style={{ color: "inherit", textDecoration: "none" }}>Schoolmail</a>
               <a href="https://github.com/balotelli99" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>GitHub</a>

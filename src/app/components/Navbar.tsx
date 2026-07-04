@@ -44,13 +44,13 @@ export function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-6 px-6 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-3 sm:pt-6 sm:px-6 pointer-events-none"
     >
       <div 
         className="pointer-events-auto transition-all duration-500 ease-out"
         style={{
           width: scrolled ? "fit-content" : "100%",
-          maxWidth: scrolled ? "500px" : "1200px",
+          maxWidth: scrolled ? "500px" : "min(1200px, 100%)",
           background: scrolled ? "rgba(15, 23, 42, 0.3)" : "transparent",
           backdropFilter: scrolled ? "blur(20px)" : "none",
           border: scrolled ? "1px solid rgba(16, 185, 129, 0.2)" : "1px solid transparent",
@@ -59,7 +59,7 @@ export function Navbar() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: scrolled ? "0 8px 0 24px" : "0 0 0 0",
+          padding: scrolled ? "0 8px 0 16px" : "0 16px",
           boxShadow: scrolled ? "0 20px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(16, 185, 129, 0.05)" : "none",
         }}
       >

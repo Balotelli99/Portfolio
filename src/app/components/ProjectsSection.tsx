@@ -134,6 +134,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       ref={ref}
+      className="projects-section"
       style={{
         minHeight: "100vh",
         padding: "160px 24px",
@@ -167,6 +168,7 @@ export function ProjectsSection() {
           {projects.map((project, i) => (
             <motion.div
               key={project.id}
+              className="project-card"
               initial={{ opacity: 0, y: 100 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -179,7 +181,7 @@ export function ProjectsSection() {
               }}
             >
               {/* Media Part: open detail overlay on click */}
-              <div style={{ order: i % 2 === 0 ? 1 : 2 }}>
+              <div className="project-media" style={{ order: i % 2 === 0 ? 1 : 2 }}>
                 <button
                   onClick={() => setSelectedProject(project)}
                   className="group"
@@ -194,7 +196,6 @@ export function ProjectsSection() {
                     textDecoration: "none",
                     width: "100%",
                     padding: 0,
-                    border: "none",
                     cursor: "pointer"
                   }}
                 >
@@ -234,7 +235,7 @@ export function ProjectsSection() {
               </div>
 
               {/* Text Part */}
-              <div style={{ order: i % 2 === 0 ? 2 : 1 }}>
+              <div className="project-copy" style={{ order: i % 2 === 0 ? 2 : 1 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
                    <span style={{ color: "#10b981", fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", fontWeight: 600 }}>{project.year}</span>
                    <div style={{ width: "40px", height: "1px", background: "rgba(16,185,129,0.3)" }} />

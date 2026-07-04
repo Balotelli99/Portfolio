@@ -4,6 +4,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
+      className="hero-section"
       style={{
         minHeight: "100vh",
         position: "relative",
@@ -97,9 +98,11 @@ export function HeroSection() {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
+          className="hero-actions"
           style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}
         >
           <button
+            className="hero-button"
             onClick={() => {
               const el = document.getElementById("projects");
               if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -125,6 +128,7 @@ export function HeroSection() {
             Bekijk mijn werk
           </button>
           <button
+            className="hero-button"
             onClick={() => {
               const el = document.getElementById("contact");
               if (el) el.scrollIntoView({ behavior: "smooth" });

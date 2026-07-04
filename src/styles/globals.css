@@ -1,0 +1,81 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #020617;
+  color: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#scroll-container {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 100px 20px 120px !important;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-button {
+    width: min(100%, 280px);
+    justify-content: center;
+  }
+
+  .about-section,
+  .contact-section,
+  .projects-section {
+    padding: 120px 20px !important;
+  }
+
+  .about-grid,
+  .contact-grid,
+  .project-card {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .project-media,
+  .project-copy {
+    order: unset !important;
+  }
+
+  .footer-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 90px 16px 110px !important;
+  }
+
+  .about-section,
+  .contact-section,
+  .projects-section {
+    padding: 100px 16px !important;
+  }
+
+  .hero-button {
+    width: 100% !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
