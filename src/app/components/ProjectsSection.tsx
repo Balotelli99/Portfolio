@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Github, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import uFestivalImg from "@/imports/Schermafbeelding_2026-06-17_105535.png";
 import saChatImg from "@/imports/Schermafbeelding_2026-06-17_113754.png";
@@ -28,7 +28,6 @@ type Project = {
   description: string;
   features: string[];
   tags: string[];
-  github: string;
   live: string | null;
   image?: string;
   images?: string[];
@@ -51,7 +50,6 @@ const projects: Project[] = [
       "PDO Prepared statements voor database veiligheid"
     ],
     tags: ["PHP", "MySQL", "JavaScript", "PDO", "CSS"],
-    github: "#",
     live: "https://u240787.gluwebsite.nl/kiosk/",
     image: kioskScreenshot1,
     images: [kioskScreenshot1, kioskScreenshot2, kioskScreenshot3],
@@ -72,7 +70,6 @@ const projects: Project[] = [
       "Modern, donker thema design"
     ],
     tags: ["Node.js", "Socket.io", "Express", "JavaScript", "CSS"],
-    github: "#",
     live: "https://sa-chat-pi7y.onrender.com/",
     image: saChatScreenshot1,
     images: [saChatScreenshot1, saChatScreenshot2, saChatScreenshot3, saChatScreenshot4, saChatScreenshot5],
@@ -92,8 +89,7 @@ const projects: Project[] = [
       "Progressive Web App (PWA) mogelijkheden",
       "Geoptimaliseerd voor mobiel gebruik"
     ],
-    tags: ["React", "Motion", "TailwindCSS", "JavaScript", "i18next"],
-    github: "#",
+    tags: ["HTML", "TailwindCSS", "JavaScript"],
     live: "https://ufestival-rpa4.onrender.com/",
     image: uFestivalImg,
     images: [uFestivalImg, uFestivalScreenshot1, uFestivalScreenshot2, uFestivalScreenshot3],
@@ -266,13 +262,6 @@ export function ProjectsSection() {
                 </div>
 
                 <div style={{ display: "flex", gap: "32px" }}>
-                   <a href={project.github} style={{ 
-                     display: "flex", alignItems: "center", gap: "8px", 
-                     color: "#f8fafc", textDecoration: "none", fontSize: "0.85rem", fontWeight: 600,
-                     fontFamily: "'Inter', sans-serif", opacity: 0.6, transition: "opacity 0.2s"
-                   }} onMouseEnter={e => e.currentTarget.style.opacity = "1"} onMouseLeave={e => e.currentTarget.style.opacity = "0.6"}>
-                      <Github size={18} /> GitHub repo
-                   </a>
                    {project.live && (
                      <a href={project.live} style={{ 
                        display: "flex", alignItems: "center", gap: "8px", 
@@ -481,9 +470,6 @@ export function ProjectsSection() {
                   </div>
 
                   <div style={{ display: "flex", gap: "12px" }}>
-                    <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#0b1220", color: "#f8fafc", borderRadius: "10px", textDecoration: "none" }}>
-                      <Github size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> GitHub
-                    </a>
                     {selectedProject.live && (
                       <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#09281a", color: "#10b981", borderRadius: "10px", textDecoration: "none" }}>
                         <ExternalLink size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Live voorbeeld
