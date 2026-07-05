@@ -9,7 +9,6 @@ const techStack = [
   "CSS / Tailwind",
   "MySQL",
   "HTML",
-  "GitHub",
 ];
 
 const softSkills = ["Probleemoplossend", "Teamplayer", "Leergierig", "Detailgericht"];

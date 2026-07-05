@@ -110,25 +110,7 @@ export function Navbar() {
               )}
             </button>
           ))}
-          <button
-            onClick={() => {
-              const el = document.getElementById("contact");
-              if (el) window.scrollTo({ top: el.offsetTop, behavior: "smooth" });
-            }}
-            className="ml-2 px-6 py-2 rounded-full transition-all duration-300 hover:scale-105 active:scale-95"
-            style={{
-              background: "#10b981",
-              color: "#020617",
-              fontFamily: "'Inter', sans-serif",
-              fontWeight: 700,
-              fontSize: "0.8rem",
-              border: "none",
-              cursor: "pointer",
-              boxShadow: "0 10px 20px rgba(16, 185, 129, 0.2)",
-            }}
-          >
-            LET'S TALK
-          </button>
+          {/* LET'S TALK button removed per request */}
         </nav>
 
         <button
