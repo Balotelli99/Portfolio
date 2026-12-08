@@ -51,25 +51,25 @@ export function Navbar() {
         style={{
           width: scrolled ? "fit-content" : "100%",
           maxWidth: scrolled ? "500px" : "min(1200px, 100%)",
-          background: scrolled ? "rgba(15, 23, 42, 0.3)" : "transparent",
+          background: scrolled ? "rgba(74, 20, 35, 0.3)" : "transparent",
           backdropFilter: scrolled ? "blur(20px)" : "none",
-          border: scrolled ? "1px solid rgba(16, 185, 129, 0.2)" : "1px solid transparent",
+          border: scrolled ? "1px solid rgba(217, 181, 102, 0.2)" : "1px solid transparent",
           borderRadius: scrolled ? "100px" : "0",
           height: "56px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           padding: scrolled ? "0 8px 0 16px" : "0 16px",
-          boxShadow: scrolled ? "0 20px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(16, 185, 129, 0.05)" : "none",
+          boxShadow: scrolled ? "0 20px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(217, 181, 102, 0.05)" : "none",
         }}
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           style={{
-            fontFamily: "'Outfit', sans-serif",
-            fontWeight: 800,
+            fontFamily: "'Playfair Display', serif",
+            fontWeight: 600,
             fontSize: "1.2rem",
-            color: "#f8fafc",
+            color: "#faf3e7",
             background: "none",
             border: "none",
             cursor: "pointer",
@@ -77,7 +77,7 @@ export function Navbar() {
             display: scrolled ? "none" : "block",
           }}
         >
-          SULTAN<span style={{ color: "#10b981" }}>.</span>
+          SULTAN<span style={{ color: "#d9b566" }}>.</span>
         </button>
 
         {/* Desktop nav */}
@@ -94,7 +94,7 @@ export function Navbar() {
                 fontFamily: "'Inter', sans-serif",
                 fontSize: "0.85rem",
                 fontWeight: 500,
-                color: active === link.section ? "#10b981" : "#94a3b8",
+                color: active === link.section ? "#d9b566" : "#cdb4ac",
                 background: "none",
                 border: "none",
                 cursor: "pointer",
@@ -104,7 +104,7 @@ export function Navbar() {
               {active === link.section && (
                 <motion.div
                   layoutId="active-nav"
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-500"
+                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#d9b566]"
                   style={{ marginBottom: "2px" }}
                 />
               )}
@@ -115,7 +115,7 @@ export function Navbar() {
 
         <button
           className="md:hidden p-2"
-          style={{ color: "#10b981", background: "none", border: "none", cursor: "pointer" }}
+          style={{ color: "#d9b566", background: "none", border: "none", cursor: "pointer" }}
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -130,9 +130,9 @@ export function Navbar() {
             exit={{ opacity: 0, scale: 0.95 }}
             className="md:hidden fixed top-24 left-6 right-6 p-6 flex flex-col gap-4 rounded-3xl"
             style={{ 
-              background: "rgba(15, 23, 42, 0.95)", 
+              background: "rgba(74, 20, 35, 0.95)", 
               backdropFilter: "blur(20px)",
-              border: "1px solid rgba(16, 185, 129, 0.2)",
+              border: "1px solid rgba(217, 181, 102, 0.2)",
               boxShadow: "0 20px 50px rgba(0,0,0,0.5)"
             }}
           >
@@ -145,10 +145,10 @@ export function Navbar() {
                   setMenuOpen(false); 
                 }}
                 style={{
-                  fontFamily: "'Outfit', sans-serif",
+                  fontFamily: "'Playfair Display', serif",
                   fontSize: "1.2rem",
                   fontWeight: 600,
-                  color: active === link.section ? "#10b981" : "#f8fafc",
+                  color: active === link.section ? "#d9b566" : "#faf3e7",
                   background: "none",
                   border: "none",
                   cursor: "pointer",

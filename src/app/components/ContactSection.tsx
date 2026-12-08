@@ -8,8 +8,8 @@ export function ContactSection() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   const cardStyle: React.CSSProperties = {
-    background: "rgba(15, 23, 42, 0.55)",
-    border: "1px solid rgba(16, 185, 129, 0.12)",
+    background: "rgba(74, 20, 35, 0.55)",
+    border: "1px solid rgba(217, 181, 102, 0.12)",
     borderRadius: "24px",
     padding: "28px",
     display: "flex",
@@ -21,7 +21,7 @@ export function ContactSection() {
     display: "inline-flex",
     alignItems: "center",
     gap: "14px",
-    color: "#f8fafc",
+    color: "#faf3e7",
     textDecoration: "none",
     fontFamily: "'Inter', sans-serif",
     fontWeight: 600,
@@ -36,7 +36,7 @@ export function ContactSection() {
       style={{
         minHeight: "100vh",
         padding: "160px 40px",
-        background: "#020617",
+        background: "#2a0a12",
         position: "relative",
         overflow: "hidden",
       }}
@@ -45,7 +45,7 @@ export function ContactSection() {
       <div style={{
         position: "absolute", top: "50%", right: "-10%",
         width: "50vw", height: "50vw",
-        background: "radial-gradient(circle, rgba(16,185,129,0.03) 0%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(217, 181, 102,0.03) 0%, transparent 70%)",
         filter: "blur(80px)", pointerEvents: "none"
       }} />
 
@@ -57,7 +57,7 @@ export function ContactSection() {
               animate={inView ? { opacity: 1 } : {}}
               style={{
                 fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.7rem", color: "#10b981",
+                fontSize: "0.7rem", color: "#d9b566",
                 letterSpacing: "0.4em", textTransform: "uppercase",
                 marginBottom: "24px", display: "block",
               }}
@@ -70,11 +70,11 @@ export function ContactSection() {
               animate={inView ? { y: 0, opacity: 1 } : {}}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontFamily: "'Outfit', sans-serif",
-                fontWeight: 700,
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 600,
                 fontSize: "clamp(3rem, 7vw, 6rem)",
                 lineHeight: 1,
-                color: "#f8fafc",
+                color: "#faf3e7",
                 letterSpacing: "-0.03em",
                 margin: "0 0 28px 0"
               }}
@@ -89,7 +89,7 @@ export function ContactSection() {
               transition={{ delay: 0.3 }}
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: "1.05rem", color: "#94a3b8",
+                fontSize: "1.05rem", color: "#cdb4ac",
                 lineHeight: 1.8, marginBottom: "40px",
                 maxWidth: "500px"
               }}
@@ -140,14 +140,14 @@ export function ContactSection() {
                     borderRadius: "16px",
                     display: "grid",
                     placeItems: "center",
-                    background: "rgba(16,185,129,0.12)",
-                    color: "#10b981",
+                    background: "rgba(217, 181, 102,0.12)",
+                    color: "#d9b566",
                   }}>
                     {item.icon}
                   </span>
                   <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                    <span style={{ color: "#f8fafc", fontWeight: 700 }}>{item.label}</span>
-                    <span style={{ color: "#94a3b8", fontSize: "0.95rem" }}>{item.value}</span>
+                    <span style={{ color: "#faf3e7", fontWeight: 700 }}>{item.label}</span>
+                    <span style={{ color: "#cdb4ac", fontSize: "0.95rem" }}>{item.value}</span>
                   </div>
                 </motion.a>
               ))}
@@ -162,8 +162,8 @@ export function ContactSection() {
               style={{
                 padding: "40px",
                 borderRadius: "32px",
-                border: "1px solid rgba(16, 185, 129, 0.1)",
-                background: "rgba(15, 23, 42, 0.55)",
+                border: "1px solid rgba(217, 181, 102, 0.1)",
+                background: "rgba(74, 20, 35, 0.55)",
                 boxShadow: "0 40px 120px rgba(0, 0, 0, 0.35)",
                 minHeight: "360px",
                 display: "flex",
@@ -172,17 +172,17 @@ export function ContactSection() {
               }}
             >
               <span style={{
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Playfair Display', serif",
                 fontSize: "2.5rem",
-                fontWeight: 700,
-                color: "#f8fafc",
+                fontWeight: 600,
+                color: "#faf3e7",
                 marginBottom: "18px",
               }}>
                 Direct contact
               </span>
               <p style={{
                 fontFamily: "'Inter', sans-serif",
-                color: "#94a3b8",
+                color: "#cdb4ac",
                 fontSize: "1rem",
                 lineHeight: 1.8,
                 marginBottom: "28px",
@@ -193,8 +193,8 @@ export function ContactSection() {
                 <a href="mailto:sultanavdi06@gmail.com" style={{
                   padding: "16px 20px",
                   borderRadius: "20px",
-                  background: "rgba(16, 185, 129, 0.12)",
-                  color: "#f8fafc",
+                  background: "rgba(217, 181, 102, 0.12)",
+                  color: "#faf3e7",
                   textDecoration: "none",
                   fontFamily: "'Inter', sans-serif",
                   fontWeight: 600,
@@ -204,8 +204,8 @@ export function ContactSection() {
                 <a href="https://github.com/balotelli99" target="_blank" rel="noopener noreferrer" style={{
                   padding: "16px 20px",
                   borderRadius: "20px",
-                  border: "1px solid rgba(16, 185, 129, 0.18)",
-                  color: "#f8fafc",
+                  border: "1px solid rgba(217, 181, 102, 0.18)",
+                  color: "#faf3e7",
                   textDecoration: "none",
                   fontFamily: "'Inter', sans-serif",
                   fontWeight: 600,
@@ -215,8 +215,8 @@ export function ContactSection() {
                 <a href="https://www.linkedin.com/in/sultan-avdi-833680343/" target="_blank" rel="noopener noreferrer" style={{
                   padding: "16px 20px",
                   borderRadius: "20px",
-                  border: "1px solid rgba(16, 185, 129, 0.18)",
-                  color: "#f8fafc",
+                  border: "1px solid rgba(217, 181, 102, 0.18)",
+                  color: "#faf3e7",
                   textDecoration: "none",
                   fontFamily: "'Inter', sans-serif",
                   fontWeight: 600,
@@ -228,7 +228,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="footer-bar" style={{ marginTop: "120px", paddingTop: "40px", borderTop: "1px solid rgba(248, 250, 252, 0.05)", display: "flex", justifyContent: "space-between", alignItems: "center", color: "#94a3b8", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem" }}>
+        <div className="footer-bar" style={{ marginTop: "120px", paddingTop: "40px", borderTop: "1px solid rgba(250, 243, 231, 0.05)", display: "flex", justifyContent: "space-between", alignItems: "center", color: "#cdb4ac", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem" }}>
            <span>© 2026 Sultan Avdi. Alle rechten voorbehouden.</span>
            <div className="footer-links" style={{ display: "flex", gap: "24px" }}>
               <a href="mailto:sultanavdi06@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>Persoonlijke mail</a>

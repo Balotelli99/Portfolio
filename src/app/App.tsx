@@ -9,7 +9,7 @@ import { ContactSection } from "./components/ContactSection";
 export default function App() {
   return (
     /* MARKER-MAKE-KIT-INVOKED */
-    <div style={{ background: "#020617", color: "#f8fafc", minHeight: "100vh" }}>
+    <div style={{ background: "#2a0a12", color: "#faf3e7", minHeight: "100vh" }}>
       <Navbar />
       <main
         style={{

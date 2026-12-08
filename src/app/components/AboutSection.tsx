@@ -23,7 +23,7 @@ export function AboutSection() {
       style={{
         minHeight: "100vh",
         padding: "160px 40px",
-        background: "#020617",
+        background: "#2a0a12",
         position: "relative",
         overflow: "hidden",
       }}
@@ -34,7 +34,7 @@ export function AboutSection() {
           animate={inView ? { opacity: 1 } : {}}
           style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "0.7rem", color: "#10b981",
+            fontSize: "0.7rem", color: "#d9b566",
             letterSpacing: "0.3em", textTransform: "uppercase",
             marginBottom: "24px", display: "block",
           }}
@@ -54,16 +54,16 @@ export function AboutSection() {
               animate={inView ? { y: 0, opacity: 1 } : {}}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontFamily: "'Outfit', sans-serif",
-                fontWeight: 700,
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 600,
                 fontSize: "clamp(2.5rem, 6vw, 5rem)",
                 lineHeight: 1.1,
-                color: "#f8fafc",
+                color: "#faf3e7",
                 letterSpacing: "-0.02em",
                 margin: "0 0 40px 0"
               }}
             >
-              Hey, ik ben <span style={{ color: "#10b981" }}>Sultan Avdi</span>
+              Hey, ik ben <span style={{ color: "#d9b566" }}>Sultan Avdi</span>
             </motion.h2>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
@@ -88,16 +88,16 @@ export function AboutSection() {
                   transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
                 >
                   <h4 style={{
-                    fontFamily: "'Outfit', sans-serif",
-                    fontSize: "1rem", fontWeight: 600, color: "#f8fafc",
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "1rem", fontWeight: 600, color: "#faf3e7",
                     marginBottom: "8px", display: "flex", alignItems: "center", gap: "10px"
                   }}>
-                    <span style={{ width: "20px", height: "2px", background: "#10b981", flexShrink: 0 }} />
+                    <span style={{ width: "20px", height: "2px", background: "#d9b566", flexShrink: 0 }} />
                     {item.title}
                   </h4>
                   <p style={{
                     fontFamily: "'Inter', sans-serif",
-                    fontSize: "1rem", color: "#94a3b8",
+                    fontSize: "1rem", color: "#cdb4ac",
                     lineHeight: 1.8, margin: "0 0 0 30px"
                   }}>
                     {item.text}
@@ -118,26 +118,26 @@ export function AboutSection() {
                 display: "inline-flex", alignItems: "center", gap: "10px",
                 marginTop: "40px",
                 padding: "14px 28px", borderRadius: "100px",
-                background: "rgba(16,185,129,0.06)",
-                border: "1px solid rgba(16,185,129,0.2)",
-                color: "#f8fafc",
+                background: "rgba(217, 181, 102,0.06)",
+                border: "1px solid rgba(217, 181, 102,0.2)",
+                color: "#faf3e7",
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 600, fontSize: "0.95rem",
                 textDecoration: "none",
                 transition: "all 0.3s ease",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(16,185,129,0.12)";
-                e.currentTarget.style.borderColor = "rgba(16,185,129,0.4)";
+                e.currentTarget.style.background = "rgba(217, 181, 102,0.12)";
+                e.currentTarget.style.borderColor = "rgba(217, 181, 102,0.4)";
                 e.currentTarget.style.transform = "translateY(-2px)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(16,185,129,0.06)";
-                e.currentTarget.style.borderColor = "rgba(16,185,129,0.2)";
+                e.currentTarget.style.background = "rgba(217, 181, 102,0.06)";
+                e.currentTarget.style.borderColor = "rgba(217, 181, 102,0.2)";
                 e.currentTarget.style.transform = "translateY(0)";
               }}
             >
-              <Github size={20} color="#10b981" />
+              <Github size={20} color="#d9b566" />
               github.com/balotelli99
             </motion.a>
           </div>
@@ -151,7 +151,7 @@ export function AboutSection() {
               style={{
                 borderRadius: "32px",
                 overflow: "hidden",
-                border: "1px solid rgba(16,185,129,0.12)",
+                border: "1px solid rgba(217, 181, 102,0.12)",
                 boxShadow: "0 30px 80px rgba(0,0,0,0.25)",
               }}
             >
@@ -175,9 +175,9 @@ export function AboutSection() {
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.4 + i * 0.1 }}
                 style={{
-                  background: "rgba(15, 23, 42, 0.6)",
+                  background: "rgba(74, 20, 35, 0.6)",
                   backdropFilter: "blur(10px)",
-                  border: "1px solid rgba(16,185,129,0.12)",
+                  border: "1px solid rgba(217, 181, 102,0.12)",
                   borderRadius: "16px",
                   padding: "20px 24px",
                   display: "flex",
@@ -187,24 +187,24 @@ export function AboutSection() {
               >
                 <div style={{
                   width: "40px", height: "40px", borderRadius: "10px", flexShrink: 0,
-                  background: "rgba(16,185,129,0.1)",
+                  background: "rgba(217, 181, 102,0.1)",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  color: "#10b981",
+                  color: "#d9b566",
                 }}>
                   {item.icon}
                 </div>
                 <div>
                   <span style={{
                     fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: "0.6rem", color: "#10b981",
+                    fontSize: "0.6rem", color: "#d9b566",
                     textTransform: "uppercase", letterSpacing: "0.15em",
                     display: "block", marginBottom: "4px"
                   }}>
                     {item.label}
                   </span>
                   <span style={{
-                    fontFamily: "'Outfit', sans-serif",
-                    fontSize: "0.95rem", fontWeight: 600, color: "#f8fafc"
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "0.95rem", fontWeight: 600, color: "#faf3e7"
                   }}>
                     {item.value}
                   </span>
@@ -218,14 +218,14 @@ export function AboutSection() {
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               style={{
                 marginTop: "8px",
-                background: "rgba(15, 23, 42, 0.8)", backdropFilter: "blur(10px)",
-                border: "1px solid rgba(16,185,129,0.3)", padding: "20px 24px",
+                background: "rgba(74, 20, 35, 0.8)", backdropFilter: "blur(10px)",
+                border: "1px solid rgba(217, 181, 102,0.3)", padding: "20px 24px",
                 borderRadius: "16px", boxShadow: "0 20px 40px rgba(0,0,0,0.3)"
               }}
             >
               <span style={{
                 fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.6rem", color: "#10b981",
+                fontSize: "0.6rem", color: "#d9b566",
                 display: "block", marginBottom: "10px", letterSpacing: "0.15em", textTransform: "uppercase"
               }}>
                 Status
@@ -233,12 +233,12 @@ export function AboutSection() {
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <span style={{
                   width: "8px", height: "8px", borderRadius: "50%",
-                  background: "#10b981", display: "inline-block",
-                  boxShadow: "0 0 8px #10b981"
+                  background: "#d9b566", display: "inline-block",
+                  boxShadow: "0 0 8px #d9b566"
                 }} />
                 <span style={{
-                  fontFamily: "'Outfit', sans-serif",
-                  fontSize: "0.9rem", fontWeight: 600, color: "#f8fafc"
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.9rem", fontWeight: 600, color: "#faf3e7"
                 }}>
                   Open voor stageplekken &amp; projecten
                 </span>

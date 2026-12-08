@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Info } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import uFestivalImg from "@/imports/Schermafbeelding_2026-06-17_105535.png";
 import saChatImg from "@/imports/Schermafbeelding_2026-06-17_113754.png";
@@ -134,7 +134,7 @@ export function ProjectsSection() {
       style={{
         minHeight: "100vh",
         padding: "160px 24px",
-        background: "#020617",
+        background: "#2a0a12",
         position: "relative",
       }}
     >
@@ -146,15 +146,15 @@ export function ProjectsSection() {
         >
           <span style={{
             fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem",
-            color: "#10b981", letterSpacing: "0.4em", textTransform: "uppercase",
+            color: "#d9b566", letterSpacing: "0.4em", textTransform: "uppercase",
             display: "block", marginBottom: "16px",
           }}>
             03 // PROJECTEN
           </span>
           <h2 style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 700,
+            fontFamily: "'Playfair Display', serif", fontWeight: 600,
             fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1.1,
-            letterSpacing: "-0.02em", color: "#f8fafc", margin: 0,
+            letterSpacing: "-0.02em", color: "#faf3e7", margin: 0,
           }}>
             Projecten
           </h2>
@@ -185,8 +185,8 @@ export function ProjectsSection() {
                     display: "block",
                     borderRadius: "32px",
                     overflow: "hidden",
-                    background: "rgba(15, 23, 42, 0.5)",
-                    border: "1px solid rgba(16, 185, 129, 0.1)",
+                    background: "rgba(74, 20, 35, 0.5)",
+                    border: "1px solid rgba(217, 181, 102, 0.1)",
                     aspectRatio: "16/10",
                     position: "relative",
                     textDecoration: "none",
@@ -207,24 +207,25 @@ export function ProjectsSection() {
                      />
                    ) : (
                      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.6rem", color: "rgba(16,185,129,0.3)" }}>// PREVIEW MOCKUP</span>
+                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.6rem", color: "rgba(217, 181, 102,0.3)" }}>// PREVIEW MOCKUP</span>
                      </div>
                    )}
                    <div style={{
                      position: "absolute", inset: 0,
-                     background: "linear-gradient(to top, rgba(2, 6, 23, 0.4), transparent)",
+                     background: "linear-gradient(to top, rgba(42, 10, 18, 0.4), transparent)",
                      opacity: 0, transition: "opacity 0.3s"
                    }} className="group-hover:opacity-100" />
                    
                    <div style={{
-                     position: "absolute", bottom: "32px", right: "32px",
-                     opacity: 0, transform: "translateY(10px)", transition: "all 0.3s"
-                   }} className="group-hover:opacity-100 group-hover:translateY(0)">
+                     position: "absolute", bottom: "20px", right: "20px"
+                   }}>
                       <div style={{
-                        padding: "12px 24px", background: "#f8fafc", color: "#020617",
-                        borderRadius: "100px", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", fontWeight: 600
+                        display: "flex", alignItems: "center", gap: "8px",
+                        padding: "12px 20px", background: "#d9b566", color: "#2a0a12",
+                        borderRadius: "100px", fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", fontWeight: 600,
+                        boxShadow: "0 8px 24px rgba(0,0,0,0.35)"
                       }}>
-                         Bekijk details
+                         <Info size={18} /> Klik hier voor meer info
                       </div>
                    </div>
                 </button>
@@ -233,14 +234,14 @@ export function ProjectsSection() {
               {/* Text Part */}
               <div className="project-copy" style={{ order: i % 2 === 0 ? 2 : 1 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
-                   <span style={{ color: "#10b981", fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", fontWeight: 600 }}>{project.year}</span>
-                   <div style={{ width: "40px", height: "1px", background: "rgba(16,185,129,0.3)" }} />
-                   <span style={{ color: "#94a3b8", fontFamily: "'JetBrains Mono', monospace", fontSize: "0.6rem", textTransform: "uppercase" }}>{project.type}</span>
+                   <span style={{ color: "#d9b566", fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", fontWeight: 600 }}>{project.year}</span>
+                   <div style={{ width: "40px", height: "1px", background: "rgba(217, 181, 102,0.3)" }} />
+                   <span style={{ color: "#cdb4ac", fontFamily: "'JetBrains Mono', monospace", fontSize: "0.6rem", textTransform: "uppercase" }}>{project.type}</span>
                 </div>
                 
                 <h3 style={{
-                  fontFamily: "'Outfit', sans-serif", fontWeight: 700,
-                  fontSize: "clamp(2rem, 4vw, 3.5rem)", color: "#f8fafc",
+                  fontFamily: "'Playfair Display', serif", fontWeight: 600,
+                  fontSize: "clamp(2rem, 4vw, 3.5rem)", color: "#faf3e7",
                   margin: "0 0 24px 0", letterSpacing: "-0.02em"
                 }}>
                   {project.title}
@@ -253,8 +254,8 @@ export function ProjectsSection() {
                    {project.tags.map(tag => (
                      <span key={tag} style={{
                        padding: "6px 14px", borderRadius: "100px",
-                       background: "rgba(16,185,129,0.05)", border: "1px solid rgba(16,185,129,0.1)",
-                       color: "#10b981", fontSize: "0.75rem", fontFamily: "'Inter', sans-serif", fontWeight: 500
+                       background: "rgba(217, 181, 102,0.05)", border: "1px solid rgba(217, 181, 102,0.1)",
+                       color: "#d9b566", fontSize: "0.75rem", fontFamily: "'Inter', sans-serif", fontWeight: 500
                      }}>
                         {tag}
                      </span>
@@ -265,7 +266,7 @@ export function ProjectsSection() {
                    {project.live && (
                      <a href={project.live} style={{ 
                        display: "flex", alignItems: "center", gap: "8px", 
-                       color: "#10b981", textDecoration: "none", fontSize: "0.85rem", fontWeight: 600,
+                       color: "#d9b566", textDecoration: "none", fontSize: "0.85rem", fontWeight: 600,
                        fontFamily: "'Inter', sans-serif", transition: "gap 0.2s"
                      }} onMouseEnter={e => e.currentTarget.style.gap = "12px"} onMouseLeave={e => e.currentTarget.style.gap = "8px"}>
                         LIVE VOORBEELD <ExternalLink size={18} />
@@ -306,9 +307,9 @@ export function ProjectsSection() {
                   width: "100%",
                   maxWidth: "920px",
                   borderRadius: "18px",
-                  background: "#071024",
+                  background: "#38101b",
                   padding: "28px",
-                  boxShadow: "0 10px 40px rgba(2,6,23,0.6)",
+                  boxShadow: "0 10px 40px rgba(42, 10, 18,0.6)",
                 }}
               >
                 <div className="project-modal-content" style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
@@ -339,7 +340,7 @@ export function ProjectsSection() {
                             height: "44px",
                             borderRadius: "50%",
                             background: "rgba(0, 0, 0, 0.75)",
-                            color: "#f8fafc",
+                            color: "#faf3e7",
                             border: "1px solid rgba(255,255,255,0.18)",
                             cursor: "pointer",
                             display: "flex",
@@ -364,7 +365,7 @@ export function ProjectsSection() {
                             height: "44px",
                             borderRadius: "50%",
                             background: "rgba(0, 0, 0, 0.75)",
-                            color: "#f8fafc",
+                            color: "#faf3e7",
                             border: "1px solid rgba(255,255,255,0.18)",
                             cursor: "pointer",
                             display: "flex",
@@ -384,7 +385,7 @@ export function ProjectsSection() {
                             padding: "6px 12px",
                             borderRadius: "999px",
                             background: "rgba(0,0,0,0.55)",
-                            color: "#f8fafc",
+                            color: "#faf3e7",
                             fontSize: "0.9rem",
                             letterSpacing: "0.02em",
                             zIndex: 10,
@@ -398,15 +399,15 @@ export function ProjectsSection() {
                   <div style={{ flex: "1 1 40%" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <div>
-                        <h3 style={{ margin: 0, fontSize: "1.6rem", fontFamily: "'Outfit', sans-serif", fontWeight: 700, color: "#f8fafc" }}>{selectedProject.title}</h3>
-                        <p style={{ margin: "8px 0 16px", color: "#94a3b8" }}>{selectedProject.type} • {selectedProject.year}</p>
+                        <h3 style={{ margin: 0, fontSize: "1.6rem", fontFamily: "'Playfair Display', serif", fontWeight: 600, color: "#faf3e7" }}>{selectedProject.title}</h3>
+                        <p style={{ margin: "8px 0 16px", color: "#cdb4ac" }}>{selectedProject.type} • {selectedProject.year}</p>
                       </div>
-                      <button onClick={() => setSelectedProject(null)} style={{ background: "transparent", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: "1.1rem" }}>✕</button>
+                      <button onClick={() => setSelectedProject(null)} style={{ background: "transparent", border: "none", color: "#cdb4ac", cursor: "pointer", fontSize: "1.1rem" }}>✕</button>
                     </div>
 
-                    <p style={{ color: "#cbd5e1", lineHeight: 1.6 }}>{selectedProject.description}</p>
+                    <p style={{ color: "#e3d0c6", lineHeight: 1.6 }}>{selectedProject.description}</p>
 
-                    <ul style={{ marginTop: "12px", color: "#94a3b8" }}>
+                    <ul style={{ marginTop: "12px", color: "#cdb4ac" }}>
                       {selectedProject.features.map(f => (
                         <li key={f} style={{ marginBottom: "6px" }}>• {f}</li>
                       ))}
@@ -421,9 +422,9 @@ export function ProjectsSection() {
                       }}
                       style={{
                         padding: "10px 18px",
-                        background: slideshowActive ? "#164e2e" : "#0b1220",
-                        color: "#f8fafc",
-                        border: "1px solid rgba(16,185,129,0.4)",
+                        background: slideshowActive ? "#6b1f33" : "#4a1423",
+                        color: "#faf3e7",
+                        border: "1px solid rgba(217, 181, 102,0.4)",
                         borderRadius: "12px",
                         cursor: "pointer",
                         fontFamily: "'Inter', sans-serif",
@@ -440,15 +441,15 @@ export function ProjectsSection() {
                             width: "40px",
                             height: "40px",
                             borderRadius: "12px",
-                            border: "1px solid rgba(16,185,129,0.4)",
+                            border: "1px solid rgba(217, 181, 102,0.4)",
                             background: "transparent",
-                            color: "#f8fafc",
+                            color: "#faf3e7",
                             cursor: "pointer",
                           }}
                         >
                           ‹
                         </button>
-                        <span style={{ color: "#94a3b8", fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>
+                        <span style={{ color: "#cdb4ac", fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>
                           {slideIndex + 1} / {selectedProject.images.length}
                         </span>
                         <button
@@ -457,9 +458,9 @@ export function ProjectsSection() {
                             width: "40px",
                             height: "40px",
                             borderRadius: "12px",
-                            border: "1px solid rgba(16,185,129,0.4)",
+                            border: "1px solid rgba(217, 181, 102,0.4)",
                             background: "transparent",
-                            color: "#f8fafc",
+                            color: "#faf3e7",
                             cursor: "pointer",
                           }}
                         >
@@ -471,7 +472,7 @@ export function ProjectsSection() {
 
                   <div style={{ display: "flex", gap: "12px" }}>
                     {selectedProject.live && (
-                      <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#09281a", color: "#10b981", borderRadius: "10px", textDecoration: "none" }}>
+                      <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" style={{ padding: "10px 14px", background: "#4a1423", color: "#d9b566", borderRadius: "10px", textDecoration: "none" }}>
                         <ExternalLink size={16} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Live voorbeeld
                       </a>
                     )}
